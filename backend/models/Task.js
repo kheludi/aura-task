@@ -36,6 +36,14 @@ class Task {
                 values.push(updates[field]);
             }
         }
+
+        if (updates.due_date !== undefined) {
+            fields.push(`status = CASE
+                WHEN status = 'overdue' AND (?::date IS NULL OR ?::date >= CURRENT_DATE) THEN 'todo'
+                ELSE status
+            END`);
+            values.push(updates.due_date || null, updates.due_date || null);
+        }
         
         if (fields.length === 0) return false;
         values.push(id, userId);
