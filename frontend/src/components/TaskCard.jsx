@@ -33,6 +33,7 @@ function TaskCard({ task, onTaskUpdate, isDragging = false }) {
     attributes,
     listeners,
     setNodeRef,
+    setActivatorNodeRef,
     transform,
     transition,
     isDragging: isSortableDragging,
@@ -141,9 +142,7 @@ function TaskCard({ task, onTaskUpdate, isDragging = false }) {
     <div
       ref={setNodeRef}
       style={style}
-      {...attributes}
-      {...listeners}
-      className={`glass-card p-4 cursor-grab active:cursor-grabbing transition-all duration-300 hover:scale-102 hover:shadow-xl border-l-4 ${
+      className={`glass-card p-4 transition-all duration-300 hover:scale-102 hover:shadow-xl border-l-4 ${
         task.priority === 'high' ? 'border-l-red-500' :
         task.priority === 'medium' ? 'border-l-yellow-500' :
         'border-l-green-500'
@@ -154,7 +153,12 @@ function TaskCard({ task, onTaskUpdate, isDragging = false }) {
           <div className="flex items-center space-x-2 mb-2">
             
             {task.status !== 'overdue' ? (
-              <div className="cursor-grab active:cursor-grabbing text-slate-400 dark:text-gray-500">
+              <div
+                ref={setActivatorNodeRef}
+                {...attributes}
+                {...listeners}
+                className="cursor-grab active:cursor-grabbing text-slate-400 dark:text-gray-500"
+              >
                 <GripVertical className="w-4 h-4" />
               </div>
             ) : (
