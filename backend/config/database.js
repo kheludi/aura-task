@@ -6,10 +6,7 @@ dotenv.config();
 const { Pool } = pg;
 
 const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: {
-        rejectUnauthorized: false
-    }
+  connectionString: process.env.DATABASE_URL,
 });
 
 // Adaptor to make PostgreSQL work like MySQL (returning [rows, fields])
