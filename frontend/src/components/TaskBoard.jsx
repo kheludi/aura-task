@@ -31,7 +31,7 @@ function DroppableColumn({ id, children }) {
   );
 }
 
-function TaskBoard({ searchTerm = '' }) {
+function TaskBoard({ searchTerm = '', onCategoriesChange = () => {} }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeId, setActiveId] = useState(null);
@@ -50,8 +50,9 @@ function TaskBoard({ searchTerm = '' }) {
       setTasks(response.data);
       calculateStats(response.data);
       
-      const uniqueCategories = [...new Set(response.data.map(t => t.category).filter(c => c))];
+      const uniqueCategories = ['General', ...new Set(response.data.map(t => t.category).filter(c => c && c !== 'General'))];
       setCategories(uniqueCategories);
+      onCategoriesChange(uniqueCategories);
     } catch (error) {
       toast.error('Failed to load tasks');
     } finally {
