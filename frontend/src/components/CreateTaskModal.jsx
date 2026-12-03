@@ -3,7 +3,8 @@ import { X, Calendar as CalendarIcon, Plus, Flag, Tag } from 'lucide-react';
 import api from '../api';
 import toast from 'react-hot-toast';
 
-export default function CreateTaskModal({ isOpen, onClose }) {
+export default function CreateTaskModal({ isOpen, onClose, categories = ['General'] }) {
+  const [customCategory, setCustomCategory] = useState(false);
   const [formData, setFormData] = useState({ 
     title: '', 
     description: '', 
@@ -21,6 +22,7 @@ export default function CreateTaskModal({ isOpen, onClose }) {
       toast.success('Task created!');
       onClose();
       setFormData({ title: '', description: '', priority: 'medium', category: 'General', dueDate: '' });
+      setCustomCategory(false);
       window.dispatchEvent(new Event('taskCreated'));
       window.location.reload(); 
     } catch (error) { 
@@ -89,13 +91,46 @@ export default function CreateTaskModal({ isOpen, onClose }) {
             <label className="block text-sm font-medium mb-1 text-slate-700 dark:text-gray-300">
               <Tag className="inline w-4 h-4 mr-1" /> Category
             </label>
-            <input 
-              type="text" 
-              placeholder="e.g. Work, Personal, Study" 
-              value={formData.category}
-              className="w-full p-3 bg-slate-100 dark:bg-aura-darker border border-slate-300 dark:border-aura-border rounded-xl text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-purple-500 transition-colors" 
-              onChange={e => setFormData({...formData, category: e.target.value})} 
-            />
+            {customCategory ? (
+              <div className="space-y-2">
+                <select
+                  value="__custom__"
+                  onChange={e => {
+                    if (e.target.value !== '__custom__') {
+                      setCustomCategory(false);
+                      setFormData({ ...formData, category: e.target.value });
+                    }
+                  }}
+                  className="w-full p-3 bg-slate-100 dark:bg-aura-darker border border-slate-300 dark:border-aura-border rounded-xl text-slate-800 dark:text-white"
+                >
+                  {categories.map(category => <option key={category} value={category}>{category}</option>)}
+                  <option value="__custom__">Add a new category…</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Enter a new category"
+                  value={formData.category}
+                  className="w-full p-3 bg-slate-100 dark:bg-aura-darker border border-slate-300 dark:border-aura-border rounded-xl text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-purple-500 transition-colors"
+                  onChange={e => setFormData({ ...formData, category: e.target.value })}
+                />
+              </div>
+            ) : (
+              <select
+                value={formData.category}
+                onChange={e => {
+                  if (e.target.value === '__custom__') {
+                    setCustomCategory(true);
+                    setFormData({ ...formData, category: '' });
+                  } else {
+                    setFormData({ ...formData, category: e.target.value });
+                  }
+                }}
+                className="w-full p-3 bg-slate-100 dark:bg-aura-darker border border-slate-300 dark:border-aura-border rounded-xl text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-purple-500 transition-colors"
+              >
+                {categories.map(category => <option key={category} value={category}>{category}</option>)}
+                <option value="__custom__">Add a new category…</option>
+              </select>
+            )}
           </div>
           
           {/* Date Picker - Clickable whole area */}
