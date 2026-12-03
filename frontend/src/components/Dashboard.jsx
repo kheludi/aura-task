@@ -6,6 +6,7 @@ import ThemeToggle from './ThemeToggle'; // Added import
 
 export default function Dashboard() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [categories, setCategories] = useState(['General']);
   const username = localStorage.getItem('username');
 
   return (
@@ -32,9 +33,9 @@ export default function Dashboard() {
         </div>
       </header>
       <main className="container mx-auto p-6">
-        <TaskBoard />
+        <TaskBoard onCategoriesChange={setCategories} />
       </main>
-      <CreateTaskModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <CreateTaskModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} categories={categories} />
     </div>
   );
 }
