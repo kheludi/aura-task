@@ -5,7 +5,7 @@
 Aura Task is a full-stack, production-ready task management application designed to streamline your workflow. Built with a futuristic, glassmorphism UI, it features a seamless Light/Dark mode toggle, real-time drag-and-drop task management, and a comprehensive Admin Command Center.
 
 ## 🔗 Live Demo
-- **Frontend (Vercel):** [https://aura-task-five.vercel.app/](https://aura-task1.onrender.com/api/health)
+- **Frontend (Vercel):** [https://aura-task-five.vercel.app/](https://aura-task-five.vercel.app/)
 - **Backend API (Render):** [[https://aura-task1.onrender.com](https://aura-task1.onrender.com)
 *(Note: The backend is hosted on Render's free tier, so the first login might take 30-60 seconds to wake up the server).*
 
